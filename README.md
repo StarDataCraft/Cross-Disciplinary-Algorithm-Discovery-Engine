@@ -1,6 +1,25 @@
 # Cross-Disciplinary Algorithm Discovery Engine
 
-No-LLM Streamlit system for discovering intersections between traditional ML algorithm weaknesses and mechanisms from other disciplines.
+A no-LLM, graph-based, stochastic system for discovering intersections between traditional machine learning algorithms and mechanisms from other disciplines.
+
+## What changed in this version
+
+The app no longer requires users to paste paper blocks first. It has an internal **Paper Input Layer** that can generate paper-search queries and fetch papers from no-LLM scholarly sources:
+
+- OpenAlex
+- arXiv
+- Semantic Scholar
+
+You can still paste papers or connect an existing research-tool API, but the default path is now:
+
+```text
+Select ML algorithms + external disciplines + mechanisms + tasks
+→ generate search queries
+→ fetch papers
+→ extract mechanisms
+→ build graph
+→ stochastic candidate discovery
+```
 
 ## Run locally
 
@@ -9,21 +28,36 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Deploy
+## Deploy on Streamlit Cloud
 
-1. Upload this folder to a GitHub repo.
-2. Deploy `app.py` on Streamlit Community Cloud.
-3. Paste output from your Autonomous Research tool into the app.
+Repository structure:
 
-## Design
+```text
+app.py
+models.py
+library.py
+extractors.py
+fusion.py
+io_utils.py
+paper_fetchers.py
+requirements.txt
+README.md
+```
 
-No LLM is used. Fusion is done through:
+Set `app.py` as the main file.
 
-- TF-IDF keyword extraction
-- mechanism lexicon matching
-- weak-form semantic matching via character/word TF-IDF
+## No LLM design
+
+The system uses:
+
+- TF-IDF keyphrase extraction
+- dictionary/role-based mechanism extraction
 - heterogeneous graph construction
-- random walk with restart
+- weighted random walks
 - novelty/diversity scoring
-- minimal structured output templates
+- weak structured templates only for export
+- no generative model calls
 
+## Sources
+
+The built-in fetcher uses public scholarly APIs. API availability/rate limits may vary. OpenAlex is usually the most stable default.
